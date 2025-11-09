@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visualisasi Algoritma</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <main>
+        <h1>Simulasi dan Eksekusi Algoritma</h1>
+        <hr />
+        <div class="container">
+            <!-- Pilih dan Input -->
+            <div class="card">
+                <label for="algorithm">Pilih Algoritma:</label>
+                <select id="algorithm">
+                    <option value="bruteForce">Brute Force</option>
+                    <option value="divideAndConquer">Divide and Conquer</option>
+                    <option value="greedyChange">Greedy Change</option>
+                    <option value="bubbleSort">Bubble Sort</option>
+                    <option value="dfs">DFS</option>
+                    <option value="bfs">BFS</option>
+                </select>
+
+                <label for="inputData" style="margin-top:20px;">Masukkan Input:</label>
+                <textarea id="inputData" rows="4" placeholder="..."></textarea>
+
+                <button id="runBtn">EKSEUSUI</button>
+            </div>
+
+            <!-- Hasil dan Output -->
+            <div class="card">
+                <h2>Hasil & Output</h2>
+                <div class="output">
+                    <textarea id="result-display" rows="8" readonly placeholder="result..."></textarea>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Fungsi dummy untuk demo eksekusi algoritma
+        function eksekusiAlgoritma(alg, input) {
+            const start = performance.now();
+            let output;
+            switch(alg) {
+                case "bruteForce":
+                    output = "Brute Force result dengan input: " + input;
+                    break;
+                case "divideAndConquer":
+                    output = "Divide and Conquer result dengan input: " + input;
+                    break;
+                case "bubbleSort":
+                    let arr = input.split(",").map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+                    arr.sort((a,b) => a-b);
+                    output = "Bubble Sort output: " + arr.join(", ");
+                    break;
+                case "dfsBfs":
+                    output = "DFS BFS result dengan input: " + input;
+                    break;
+                default:
+                    output = "Algoritma tidak dikenali.";
+            }
+            const end = performance.now();
+            return {
+                outputText: output,
+                execTime: (end - start).toFixed(2) + " ms"
+            };
+        }
+
+        document.getElementById("runBtn").addEventListener("click", () => {
+            const alg = document.getElementById("algorithm").value;
+            const input = document.getElementById("inputData").value.trim();
+
+            if (!input) {
+                alert("Harap masukkan input terlebih dahulu.");
+                return;
+            }
+
+            const result = eksekusiAlgoritma(alg, input);
+
+            const resultDisplay = document.getElementById("result-display");
+            resultDisplay.innerHTML = `
+                <p>/ result-display</p>
+                <p><input type="radio" name="outputRadio" checked /> Output Akhir: ${result.outputText}</p>
+                <p>Waktu Eksekusi: ${result.execTime}</p>
+                <p>-</p>
+            `;
+        });
+    </script>
+</body>
+</html>
